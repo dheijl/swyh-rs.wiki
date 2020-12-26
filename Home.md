@@ -4,11 +4,11 @@
 
 Except for **[fltk-rs](https://github.com/MoAlyousef/fltk-rs)** building is straightforward: installing latest stable rust, cloning this repo and running cargo build or cargo build --release is all that is needed.
 
-However, fltk-rs depends on FLTK (Fast Light Tool Kit), a C/C++ library. The swyh-rs version on GitHub will try to build this library, and for this you need C/C++ development tools (MSVC or GCC, CMake, Ninja-build), please refer to [fltk-rs - Dependencies](https://github.com/MoAlyousef/fltk-rs#dependencies) for information on this topic.
+However, [fltk-rs](https://github.com/MoAlyousef/fltk-rs) depends on [FLTK](https://github.com/fltk/fltk) (Fast Light Tool Kit), a C/C++ library. The swyh-rs version on GitHub will try to build this library, and for this you need C/C++ development tools (MSVC or GCC, CMake, Ninja-build), please refer to [fltk-rs - Dependencies](https://github.com/MoAlyousef/fltk-rs#dependencies) for information on this topic.
  
 fltk-rs has an option (feature in Cargo.toml) to use a "bundled" version of FLTK for most platforms, and if you use this option in Cargo.toml you don't have to build FLTK and so don't need a C/C++ development environment. But be aware that this option may disappear in future versions of fltk-rs. 
 
-To activate this feature change the following line in Cargo.toml (see [fltk-rs - Features](https://github.com/MoAlyousef/fltk-rs#features)):[fltk-rs](https://github.com/MoAlyousef/fltk-rs)
+To activate this feature change the following line in Cargo.toml (see [fltk-rs - Features](https://github.com/MoAlyousef/fltk-rs#features)):
 ```rust
 fltk = { version = "0.12.0", features = ["use-ninja"] }
 ```
@@ -19,7 +19,7 @@ fltk = { version = "0.12.0", features = ["fltk-bundled"] }
 
 ## 2. Running swyh-rs without a GUI in combination with the "Auto-reconnect" option
 
-User @Silun had an interesting use case (see this [issue](https://github.com/dheijl/swyh-rs/issues/26)): swyh-rs is used to stream to a Bubble-UPNP server that exposes a Chromecast as an UPNP/DLNA renderer, but once this is configured with autoreconnect @Silun wanted to get rid of the GUI completely, and devised this clever trick:
+User @Silun had an interesting use case (see [this issue](https://github.com/dheijl/swyh-rs/issues/26)): swyh-rs is used to stream to a Bubble-UPNP server that exposes a Chromecast as an UPNP/DLNA renderer, but once this is configured with autoreconnect @Silun wanted to get rid of the GUI completely, and devised this clever trick:
 
 _I use this Python script which is located in the same folder as swyh-rs.exe:_
 
