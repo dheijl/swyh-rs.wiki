@@ -17,7 +17,7 @@ to
 fltk = { version = "0.12.0", features = ["fltk-bundled"] }
 ```
 
-## 2. Running swyh-rs without a GUI in combination with the "Auto-reconnect" option
+## 2. Running swyh-rs without a GUI in combination with the "Auto-reconnect" option (Windows only)
 
 User @Silun had an interesting use case (see [this issue](https://github.com/dheijl/swyh-rs/issues/26)): swyh-rs is used to stream to a Bubble-UPNP server that exposes a Chromecast as an UPNP/DLNA renderer, but once this is configured with autoreconnect @Silun wanted to get rid of the GUI completely, and devised this clever trick:
 
@@ -39,4 +39,5 @@ startProgram(program)
 ```
 _It will run swyh-rs.exe while suppressing the window completely. I put a shortcut to it in shell:startup so it will run automatically on user logon. This does what I wanted to accomplish, it just works now, without any window showing up._
 
-   
+@Silun has also made a small tool that allows you to hide swyh-rs in the system tray: [Trayify](https://github.com/Silun/Trayify):
+_It's a small windows utility to run any program while hiding its window, and also add a tray icon to quickly toggle the window's visibility._    
