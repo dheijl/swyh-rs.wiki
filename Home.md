@@ -40,4 +40,17 @@ startProgram(program)
 _It will run swyh-rs.exe while suppressing the window completely. I put a shortcut to it in shell:startup so it will run automatically on user logon. This does what I wanted to accomplish, it just works now, without any window showing up._
 
 @Silun has also made a small tool that allows you to hide swyh-rs in the system tray: [Trayify](https://github.com/Silun/Trayify):
-_It's a small windows utility to run any program while hiding its window, and also add a tray icon to quickly toggle the window's visibility._    
+_It's a small windows utility to run any program while hiding its window, and also add a tray icon to quickly toggle the window's visibility._   
+
+## 3. Autmatically downloading the latest release (Windows) 
+
+@ksz16 made this script for downloading the latest release with a script ([issue #34](https://github.com/dheijl/swyh-rs/issues/34)):
+
+_Maybe it will be useful for someone._
+_Tested on Windows 7 with Cygwin installed and curl and grep added to PATH._
+
+`FOR /F "tokens=*" %%G IN ('curl -s https://api.github.com/repos/dheijl/swyh-rs/releases/latest ^| grep -oP '^"tag_name^": ^"\K^(.*^)^(^?^=^"^)'') DO set LATEST=%%G`
+`curl -L https://github.com/dheijl/swyh-rs/releases/latest/download/swyh-rs-%LATEST%.zip -o %TEMP%\swyh-rs-%LATEST%.zip`
+
+
+ 
