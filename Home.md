@@ -54,3 +54,8 @@ _Tested on Windows 7 with Cygwin installed and curl and grep added to PATH._
 
 @ksz16 also made **a complete setup** script that integrates the system-tray tool made by @Silun: [see issue #35](https://github.com/dheijl/swyh-rs/issues/35)
  
+## 4. Using ASIO
+
+swyh-rs is built using CPAL without ASIO support. You can still use ASIO though by using [VB-Audio HiFi Cable with ASIO Bridge](https://vb-audio.com/Cable/#DownloadASIOBridge):
+
+According to @mg2c : _Using “Hifi Cable Asio Bridge” I can access my RME Fireface UFX II external ASIO soundcard, “connect” it to SWYH-RS and get it to play up to 192kHz/16bit to the Marantz AV7705 AV preamp. So full ASIO support is a given using this bridge._
