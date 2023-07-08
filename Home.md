@@ -17,7 +17,7 @@ to
 fltk = { version = "0.12.0", features = ["fltk-bundled"] }
 ```
 
-## 2. Running swyh-rs without a GUI in combination with the "Auto-reconnect" option (Windows only)
+## 2. [OBSOLETE - Use the new CLI version] Running swyh-rs without a GUI in combination with the "Auto-reconnect" option (Windows only)
 
 User @Silun had an interesting use case (see [this issue](https://github.com/dheijl/swyh-rs/issues/26)): swyh-rs is used to stream to a Bubble-UPNP server that exposes a Chromecast as an UPNP/DLNA renderer, but once this is configured with autoreconnect @Silun wanted to get rid of the GUI completely, and devised this clever trick:
 
