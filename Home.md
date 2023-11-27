@@ -2,6 +2,8 @@
 
 ## 1. Building swyh-rs yourself
 
+### 1.1 Versions before 1.9.4
+
 Except for **[fltk-rs](https://github.com/MoAlyousef/fltk-rs)** building is straightforward: installing latest stable rust, cloning this repo and running cargo build or cargo build --release is all that is needed.
 
 However, [fltk-rs](https://github.com/MoAlyousef/fltk-rs) depends on [FLTK](https://github.com/fltk/fltk) (Fast Light Tool Kit), a C/C++ library. The swyh-rs version on GitHub will try to build this library, and for this you need C/C++ development tools (MSVC or GCC, CMake, Ninja-build), please refer to [fltk-rs - Dependencies](https://github.com/MoAlyousef/fltk-rs#dependencies) for information on this topic.
@@ -16,7 +18,13 @@ to
 ```rust
 fltk = { version = "0.12.0", features = ["fltk-bundled"] }
 ```
+### 1.2 From versions 1.9.4 and onward you need to specify a feature, either cli or gui, for building:
 
+To be able to build the CLI version (swyh-rs-cli) without pulling in fltk-rs and dependencies, I had to use 2 features in Cargo.toml: "cli" and "gui" (like in the [buildall](https://github.com/dheijl/swyh-rs/blob/master/buildall) script). This means you can no longer simply use `cargo build --release`.
+
+- to build the cli, use: `cargo build --bin swyh-rs-cli --features cli --release`
+- to build the gui, use: `cargo build --bin swyh-rs --features gui --release` 
+### 
 ## 2. [OBSOLETE - Use the new CLI version] Running swyh-rs without a GUI in combination with the "Auto-reconnect" option (Windows only)
 
 User @Silun had an interesting use case (see [this issue](https://github.com/dheijl/swyh-rs/issues/26)): swyh-rs is used to stream to a Bubble-UPNP server that exposes a Chromecast as an UPNP/DLNA renderer, but once this is configured with autoreconnect @Silun wanted to get rid of the GUI completely, and devised this clever trick:
