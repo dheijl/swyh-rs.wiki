@@ -18,12 +18,15 @@ to
 ```rust
 fltk = { version = "0.12.0", features = ["fltk-bundled"] }
 ```
-### 1.2 From versions 1.9.4 and onward you need to specify a feature, either cli or gui, for building:
+### 1.2 From versions 1.9.4 and onward you need to specify a feature, either cli or gui, for building (with "gui" being the default):
 
 To be able to build the CLI version (swyh-rs-cli) without pulling in fltk-rs and dependencies, I had to use 2 features in Cargo.toml: "cli" and "gui" (like in the [buildall](https://github.com/dheijl/swyh-rs/blob/master/buildall) script). This means you can no longer simply use `cargo build --release`.
 
 - to build the cli, use: `cargo build --bin swyh-rs-cli --features cli --release`
 - to build the gui, use: `cargo build --bin swyh-rs --features gui --release` 
+
+If you do not specify a feature, the "gui" version is built  (the default feature).
+ 
 ### 
 ## 2. [OBSOLETE - Use the new CLI version] Running swyh-rs without a GUI in combination with the "Auto-reconnect" option (Windows only)
 
