@@ -22,8 +22,8 @@ fltk = { version = "0.12.0", features = ["fltk-bundled"] }
 
 To be able to build the CLI version (swyh-rs-cli) without pulling in fltk-rs and dependencies, I had to use 2 features in Cargo.toml: "cli" and "gui" (like in the [buildall](https://github.com/dheijl/swyh-rs/blob/master/buildall) script).
 
-- to build the cli, use: `cargo build --bin swyh-rs-cli --features cli --release`
-- to build the gui, use: `cargo build --bin swyh-rs --features gui --release` 
+- to build the cli, use: `cargo build --bin swyh-rs-cli --features cli --release --no-default-features`
+- to build the gui, use: `cargo build --bin swyh-rs --features gui --release` or just `cargo build --release`
 
 If you do not specify a feature, the "gui" version is built  (the default feature).
  
