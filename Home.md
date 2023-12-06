@@ -18,6 +18,8 @@ to
 ```rust
 fltk = { version = "0.12.0", features = ["fltk-bundled"] }
 ```
+But a C/C++ compiler is needed anyway for building libflac (FLAC support) that comes with versions 1.4 and later.
+
 ### 1.2 From versions 1.9.4 and onward you need to specify a feature, either cli or gui, for building (with "gui" being the default):
 
 To be able to build the CLI version (swyh-rs-cli) without pulling in fltk-rs and dependencies, I had to use 2 features in Cargo.toml: "cli" and "gui" (like in the [buildall](https://github.com/dheijl/swyh-rs/blob/master/buildall) script).
