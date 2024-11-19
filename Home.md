@@ -28,6 +28,25 @@ To be able to build the CLI version (swyh-rs-cli) without pulling in fltk-rs and
 - to build the gui, use: `cargo build --bin swyh-rs --features gui --release` or just `cargo build --release`
 
 If you do not specify a feature, the "gui" version is built  (the default feature).
+
+**For Linux** (I use Ubuntu/Debian) you have to install the prerequisites and change some firewall rules:
+
+- install libraries to enable compiling fltk-rs:
+  * `sudo apt-get install libx11-dev libxext-dev libxft-dev libxinerama-dev libxcursor-dev libxrender-dev libxfixes-dev libpango1.0-dev libgl1-mesa-dev libglu1-mesa-dev`
+
+- install libasound2-dev to enable compiling the rust cpal sound library:
+  * `sudo apt-get install libasound2-dev`
+
+- enable ufw rules for DLNA/UPNP and swyh-rs streaming:
+  * `sudo ufw allow in from 192.168.0.0/24 to any port 1900 proto udp`
+  * `sudo ufw allow in from fc00::/7 to any port 1900 proto udp`
+  * `sudo ufw allow in from 192.168.0.0/24 to any port 32000:60000 proto udp`
+  * `sudo ufw allow in from fc00::/7 to any port 32000:60000 proto udp`
+  * `sudo ufw allow in from 192.168.0.0/24 to any port 5901  proto tcp`
+  * `sudo ufw allow in from fc00::/7 to any port 5901 proto tcp`
+  *  `sudo ufw reload`
+
+ 
  
 ### 
 ## 2. [OBSOLETE - Use the new CLI version] Running swyh-rs without a GUI in combination with the "Auto-reconnect" option (Windows only)
