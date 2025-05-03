@@ -105,7 +105,7 @@ _On windows i'm using (listen to a sonos device) :_
  - _initial buffer : 500ms_
  - _StrmSize: NoneChunked_
 
-_With that, no more stutter neither increa# se delay. (just after 8h the audio stop playing, but maybe it's the sonos itself, since it does not happen on the second setup)_
+_With that, no more stutter neither increase delay. (just after 8h the audio stop playing, but maybe it's the sonos itself, since it does not happen on the second setup)_
 
 _On linux i'm using (ffmpeg listen and play the .wav served by SWYH) :_
   - _FMT: Wav_
