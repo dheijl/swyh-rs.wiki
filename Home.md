@@ -91,3 +91,25 @@ _Tested on Windows 7 with Cygwin installed and curl and grep added to PATH._
 swyh-rs is built using CPAL without ASIO support. You can still use ASIO though by using [VB-Audio HiFi Cable with ASIO Bridge](https://vb-audio.com/Cable/#DownloadASIOBridge):
 
 According to @mg2c : _Using “Hifi Cable Asio Bridge” I can access my RME Fireface UFX II external ASIO soundcard, “connect” it to SWYH-RS and get it to play up to 192kHz/16bit to the Marantz AV7705 AV preamp. So full ASIO support is a given using this bridge._
+
+## 5. Sonos stuttering
+
+Some information that may help if you experience Sonos stuttering, from [@ibaraki-douji](https://github.com/ibaraki-douji):
+
+_For some reasons i don't have the stutters anymore (updated from 1.11.6 to 1.12.6)._
+
+_On windows i'm using (listen to a sonos device) :_
+ - _FMT: Wav_
+ - _unchecked 24 bits_
+ - _checked Inject silence (avoid disconnect from sonos)_
+ - _initial buffer : 500ms_
+ - _StrmSize: NoneChunked_
+
+_With that, no more stutter neither increa# se delay. (just after 8h the audio stop playing, but maybe it's the sonos itself, since it does not happen on the second setup)_
+
+_On linux i'm using (ffmpeg listen and play the .wav served by SWYH) :_
+  - _FMT: Wav_
+  - _checked 24 bits_
+  - _checked Inject silence (silence was stopping the ffmpeg listen without stopping the CLI)_
+  - _initial buffer : 0ms_
+  - _StrmSize: U32maxNotChunked_
