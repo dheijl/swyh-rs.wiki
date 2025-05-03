@@ -6,3 +6,5 @@
 [3. Automatically downloading the latest Windows release](https://github.com/dheijl/swyh-rs/wiki#3-autmatically-downloading-the-latest-release-windows)
 
 [4. Using ASIO](https://github.com/dheijl/swyh-rs/wiki#4-using-asio)
+
+[5. Sonos stuttering](https://github.com/dheijl/swyh-rs/wiki#5-Sonos-stuttering)
