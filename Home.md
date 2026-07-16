@@ -113,3 +113,17 @@ _On linux i'm using (ffmpeg listen and play the .wav served by SWYH) :_
   - _checked Inject silence (silence was stopping the ffmpeg listen without stopping the CLI)_
   - _initial buffer : 0ms_
   - _StrmSize: U32maxNotChunked_
+
+## 6. Using an internet hotspot and Windows ICS (Internet Connection Sharing) with Sonos, by @ebizmarket (Kelly Guzman)
+
+My edge case: Sonos Beam, no home router, internet is a phone hotspot only. Client isolation on the hotspot meant SSDP discovery was dead on arrival - the Beam and PC could both see the internet but never each other. Every "just open the Sonos app" guide was useless.
+
+The workaround that actually worked: ethernet cable straight from PC to Beam, then Windows ICS sharing the Wi-Fi (hotspot) connection to the ethernet adapter. PC becomes the Beam's router at 192.168.137.1, Beam grabs DHCP, swyh-rs found it in seconds after weeks of nothing.
+
+Gotchas along the way:
+-Windows tags the ICS link "Unidentified network" = Public firewall profile. With only the Private box checked for swyh-rs, you get the maddening AV Start/Stop loop and "Streaming to x has ended" over and over. Check Public.
+-LPCM closed instantly on the Beam, exactly as described up-thread. WAV 16-bit + Inject Silence = rock solid.
+-v1.20.5, Windows 11.
+
+Full runbook: https://github.com/ebizmarket/cybersecurity-portfolio/blob/main/06-applied-projects/sonos_beam_runbook.pdf
+
